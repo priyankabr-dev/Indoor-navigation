@@ -150,7 +150,7 @@ This is a fork of [KnotzerIO/indoor-wayfinder](https://github.com/KnotzerIO/indo
 
 ### Live Demo
 
-Frontend deployed on Vercel: [https://wayfinder-project-git-main-priyanka-b-rs-projects.vercel.app]
+Frontend deployed on Vercel: [https://indoor-navigation-git-main-priyanka-b-rs-projects.vercel.app]
 Backend runs locally (`http://localhost:5000`).
 
 ## Floor Plan
