@@ -1,4 +1,4 @@
-import floorplan from "@/assets/img/mall-floor-plan.svg";
+import floorplan from "@/assets/img/floorplan.svg";
 import { ReactNode } from "react";
 interface MapBackgroundProps {
   children: ReactNode;
@@ -8,7 +8,7 @@ function MapBackground({ children }: MapBackgroundProps) {
   return (
     <svg
       //same as mall-floor-plan.svg viewBox
-      viewBox="0.469 0.006 1461.95 1149.136"
+      viewBox="0 0 1768.66 327.23"
       className="lg:h-[85vh] lg:w-[75vw] h-[85dvh]"
     >
       <image id="background" width="100%" height="100%" href={floorplan} />

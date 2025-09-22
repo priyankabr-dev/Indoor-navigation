@@ -1,0 +1,322 @@
+{
+  "vertices": [
+    {
+      "id": "m1",
+      "objectName": "Meeting Room A",
+      "cx": 389.35,
+      "cy": 93.26
+    },
+    {
+      "id": "m2",
+      "objectName": "Meeting Room B",
+      "cx": 79.74,
+      "cy": 225.78
+    },
+    {
+      "id": "m3",
+      "objectName": "Meeting Room C",
+      "cx": 891.71,
+      "cy": 87.24
+    },
+    {
+      "id": "m4",
+      "objectName": "Meeting Room D",
+      "cx": 1059.16,
+      "cy": 241.44
+    },
+    {
+      "id": "m5",
+      "objectName": "Meeting Room E",
+      "cx": 1394.06,
+      "cy": 89.65
+    },
+    {
+      "id": "c1",
+      "objectName": "corridor",
+      "cx": 250,
+      "cy": 150
+    },
+    {
+      "id": "c2",
+      "objectName": "corridor",
+      "cx": 500,
+      "cy": 150
+    },
+    {
+      "id": "c3",
+      "objectName": "corridor",
+      "cx": 800,
+      "cy": 150
+    },
+    {
+      "id": "c4",
+      "objectName": "corridor",
+      "cx": 1100,
+      "cy": 150
+    },
+    {
+      "id": "c5",
+      "objectName": "corridor",
+      "cx": 1300,
+      "cy": 150
+    },
+    {
+      "id": "c6",
+      "objectName": "corridor",
+      "cx": 1500,
+      "cy": 150
+    },
+    {
+      "id": "c7",
+      "objectName": "corridor",
+      "cx": 1600,
+      "cy": 150
+    },
+    {
+      "id": "c8",
+      "objectName": "corridor",
+      "cx": 1700,
+      "cy": 150
+    },
+    {
+      "id": "d_m1",
+      "objectName": null,
+      "cx": 389.35,
+      "cy": 150
+    },
+    {
+      "id": "d_m2",
+      "objectName": null,
+      "cx": 79.74,
+      "cy": 150
+    },
+    {
+      "id": "d_m3",
+      "objectName": null,
+      "cx": 891.71,
+      "cy": 150
+    },
+    {
+      "id": "d_m4",
+      "objectName": null,
+      "cx": 1059.16,
+      "cy": 150
+    },
+    {
+      "id": "d_m5",
+      "objectName": null,
+      "cx": 1394.06,
+      "cy": 150
+    },
+    {
+      "id": "d_m6",
+      "objectName": null,
+      "cx": 1500,
+      "cy": 150
+    },
+    {
+      "id": "d_m7",
+      "objectName": null,
+      "cx": 1600,
+      "cy": 150
+    },
+    {
+      "id": "d_m8",
+      "objectName": null,
+      "cx": 1700,
+      "cy": 150
+    }
+  ],
+  "edges": [
+    {
+      "id": "m1_to_d_m1",
+      "from": "m1",
+      "to": "d_m1"
+    },
+    {
+      "id": "m2_to_d_m2",
+      "from": "m2",
+      "to": "d_m2"
+    },
+    {
+      "id": "m3_to_d_m3",
+      "from": "m3",
+      "to": "d_m3"
+    },
+    {
+      "id": "m4_to_d_m4",
+      "from": "m4",
+      "to": "d_m4"
+    },
+    {
+      "id": "m5_to_d_m5",
+      "from": "m5",
+      "to": "d_m5"
+    },
+    {
+      "id": "m6_to_d_m6",
+      "from": "m6",
+      "to": "d_m6"
+    },
+    {
+      "id": "m7_to_d_m7",
+      "from": "m7",
+      "to": "d_m7"
+    },
+    {
+      "id": "m8_to_d_m8",
+      "from": "m8",
+      "to": "d_m8"
+    },
+    {
+      "id": "d_m2_to_c1",
+      "from": "d_m2",
+      "to": "c1"
+    },
+    {
+      "id": "c1_to_d_m1",
+      "from": "c1",
+      "to": "d_m1"
+    },
+    {
+      "id": "d_m1_to_c2",
+      "from": "d_m1",
+      "to": "c2"
+    },
+    {
+      "id": "c2_to_c3",
+      "from": "c2",
+      "to": "c3"
+    },
+    {
+      "id": "c3_to_d_m3",
+      "from": "c3",
+      "to": "d_m3"
+    },
+    {
+      "id": "d_m3_to_d_m4",
+      "from": "d_m3",
+      "to": "d_m4"
+    },
+    {
+      "id": "d_m4_to_c4",
+      "from": "d_m4",
+      "to": "c4"
+    },
+    {
+      "id": "c4_to_c5",
+      "from": "c4",
+      "to": "c5"
+    },
+    {
+      "id": "c5_to_d_m5",
+      "from": "c5",
+      "to": "d_m5"
+    },
+    {
+      "id": "d_m6_to_c6",
+      "from": "d_m6",
+      "to": "c6"
+    },
+    {
+      "id": "d_m7_to_c7",
+      "from": "d_m7",
+      "to": "c7"
+    },
+    {
+      "id": "d_m8_to_c8",
+      "from": "d_m8",
+      "to": "c8"
+    },
+    {
+      "id": "c2_to_c1",
+      "from": "c2",
+      "to": "c1"
+    },
+    {
+      "id": "c3_to_c2",
+      "from": "c3",
+      "to": "c2"
+    },
+    {
+      "id": "c4_to_c3",
+      "from": "c4",
+      "to": "c3"
+    },
+    {
+      "id": "c5_to_c4",
+      "from": "c5",
+      "to": "c4"
+    },
+    {
+      "id": "c6_to_c5",
+      "from": "c6",
+      "to": "c5"
+    },
+    {
+      "id": "c7_to_c6",
+      "from": "c7",
+      "to": "c6"
+    },
+    {
+      "id": "c8_to_c7",
+      "from": "c8",
+      "to": "c7"
+    },
+    {
+      "id": "e-m17-c1",
+      "from": "m17",
+      "to": "c1"
+    },
+    {
+      "id": "e-m6-c1",
+      "from": "m6",
+      "to": "c1"
+    },
+    {
+      "id": "e-m8-c1",
+      "from": "m8",
+      "to": "c1"
+    },
+    {
+      "id": "e-m9-c1",
+      "from": "m9",
+      "to": "c1"
+    },
+    {
+      "id": "e-m11-c1",
+      "from": "m11",
+      "to": "c1"
+    },
+    {
+      "id": "e-m12-c1",
+      "from": "m12",
+      "to": "c1"
+    },
+    {
+      "id": "e-m12-c1",
+      "from": "m12",
+      "to": "c1"
+    },
+    {
+      "id": "e-m11-c1",
+      "from": "m11",
+      "to": "c1"
+    },
+    {
+      "id": "e-m11-c1",
+      "from": "m11",
+      "to": "c1"
+    },
+    {
+      "id": "e-m6-c1",
+      "from": "m6",
+      "to": "c1"
+    },
+    {
+      "id": "e-m6-c1",
+      "from": "m6",
+      "to": "c1"
+    }
+  ]
+}

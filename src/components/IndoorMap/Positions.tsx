@@ -1,4 +1,4 @@
-import { graphData } from "@/store/graphData";
+// import { graphData } from "@/store/graphData";
 import { NavigationContextType } from "@/utils/types";
 
 interface PositionsProps {
@@ -8,35 +8,35 @@ interface PositionsProps {
   navigation?: NavigationContextType["navigation"];
 }
 function Positions({
-  positionRadius,
-  handlePositionClick,
-  className,
-  navigation,
+  // positionRadius,
+  // handlePositionClick,
+  // className,
+  // navigation,
 }: PositionsProps) {
-  const positionBackgroundColor = "#4285f4";
-  const positionBackgroundRadius = positionRadius + 7;
-  const positonBackgroundOpacity = 0.2;
-  const startVertex = graphData.vertices.find(
-    (v) => v.id === navigation?.start
-  );
+  // const positionBackgroundColor = "#4285f4";
+  // const positionBackgroundRadius = positionRadius + 7;
+  // const positonBackgroundOpacity = 0.2;
+  // const startVertex = graphData.vertices.find(
+  //   (v) => v.id === navigation?.start
+  // );
 
-  function isActivePosition(vertexId: string) {
-    return navigation?.start === vertexId;
-  }
+  // function isActivePosition(vertexId: string) {
+  //   return navigation?.start === vertexId;
+  // }
   return (
     <g id="Vertexes">
       {/* Background circle for Google Maps like look */}
-      <circle
+      {/* <circle
         id="background-circle"
         cx={startVertex?.cx}
         cy={startVertex?.cy}
         fill={positionBackgroundColor}
         opacity={positonBackgroundOpacity}
         r={positionBackgroundRadius}
-      />
-      {graphData.vertices.map((vertex) => (
-        <circle
-          // only allow click on positions that are not referring to an object
+      /> */}
+      {/* {graphData.vertices.map((vertex) => (
+        <circle */}
+          {/* // only allow click on positions that are not referring to an object
           onClick={vertex.objectName ? () => {} : handlePositionClick}
           key={vertex.id}
           id={vertex.id}
@@ -46,9 +46,9 @@ function Positions({
           cy={vertex.cy}
           r={positionRadius}
         />
-      ))}
+      ))} */}
       {/* Circle animation */}
-      <circle
+      {/* <circle
         id="circle-animation"
         cx={startVertex?.cx}
         cy={startVertex?.cy}
@@ -63,7 +63,7 @@ function Positions({
           dur="3s"
           repeatCount="indefinite"
         />
-      </circle>
+      </circle> */}
     </g>
   );
 }

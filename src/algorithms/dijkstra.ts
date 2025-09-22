@@ -1,10 +1,12 @@
 import { graphData, VertexData } from "@/store/graphData";
 
 type NodeId = string;
+
 interface Node {
   id: NodeId;
   priority: number;
 }
+
 class PriorityQueue {
   values: Node[];
 
@@ -30,6 +32,7 @@ class PriorityQueue {
       idx = parentIdx;
     }
   }
+
   dequeue() {
     const min = this.values[0];
     const end = this.values.pop();
@@ -39,30 +42,29 @@ class PriorityQueue {
     }
     return min;
   }
+
   sinkDown() {
     let idx = 0;
     const length = this.values.length;
     const element = this.values[0];
-    // eslint-disable-next-line no-constant-condition
+
     while (true) {
       const leftChildIdx = 2 * idx + 1;
       const rightChildIdx = 2 * idx + 2;
-      let leftChild, rightChild;
-      let swap = null;
+      let swap: number | null = null;
 
       if (leftChildIdx < length) {
-        leftChild = this.values[leftChildIdx];
+        const leftChild = this.values[leftChildIdx];
         if (leftChild.priority < element.priority) {
           swap = leftChildIdx;
         }
       }
       if (rightChildIdx < length) {
-        rightChild = this.values[rightChildIdx];
+        const rightChild = this.values[rightChildIdx];
         if (
           (swap === null && rightChild.priority < element.priority) ||
           (swap !== null &&
-            leftChild &&
-            rightChild.priority < leftChild.priority)
+            rightChild.priority < this.values[swap].priority)
         ) {
           swap = rightChildIdx;
         }
@@ -75,7 +77,7 @@ class PriorityQueue {
   }
 }
 
-class DijkstraCalculator {
+export class DijkstraCalculator {
   adjacencyList: { [key: NodeId]: { id: NodeId; weight: number }[] };
 
   constructor() {
@@ -90,15 +92,14 @@ class DijkstraCalculator {
     this.adjacencyList[vertex1].push({ id: vertex2, weight });
     this.adjacencyList[vertex2].push({ id: vertex1, weight });
   }
-  // Example: Calculate shortest path from v1 to v5
-  //console.log(graph.calculateShortestPath("v1","v5")); // ["v1", "v3", "v4", "v5"]
-  calculateShortestPath(start: NodeId, finish: NodeId) {
+
+  calculateShortestPath(start: NodeId, finish: NodeId): string[] {
     const nodes = new PriorityQueue();
     const distances: { [key: NodeId]: number } = {};
     const previous: { [key: NodeId]: NodeId } = {};
-    const path = []; //to return at end
+    const path: string[] = [];
     let smallest: string | null = null;
-    //build up initial state
+
     for (const vertex in this.adjacencyList) {
       if (vertex === start) {
         distances[vertex] = 0;
@@ -107,76 +108,60 @@ class DijkstraCalculator {
         distances[vertex] = Infinity;
         nodes.enqueue(vertex, Infinity);
       }
-      delete previous[vertex];
+      previous[vertex] = "";
     }
-    // as long as there is something to visit
+
     while (nodes.values.length) {
       smallest = nodes.dequeue().id;
+
       if (smallest === finish) {
-        //WE ARE DONE
-        //BUILD UP PATH TO RETURN AT END
-        while (smallest && previous[smallest]) {
+        while (smallest) {
           path.push(smallest);
-          smallest = previous[smallest];
+          smallest = previous[smallest] || null;
         }
         break;
       }
-      if (smallest || distances[smallest] !== Infinity) {
-        for (const neighbor in this.adjacencyList[smallest]) {
-          //find neighboring node
-          const nextNode = this.adjacencyList[smallest][neighbor];
-          //calculate new distance to neighboring node
-          const candidate = distances[smallest] + nextNode.weight;
-          const nextNeighbor = nextNode.id;
+
+      if (smallest && distances[smallest] !== Infinity) {
+        for (const neighbor of this.adjacencyList[smallest]) {
+          const candidate = distances[smallest] + neighbor.weight;
+          const nextNeighbor = neighbor.id;
           if (candidate < distances[nextNeighbor]) {
-            //updating new smallest distance to neighbor
             distances[nextNeighbor] = candidate;
-            //updating previous - How we got to neighbor
             previous[nextNeighbor] = smallest;
-            //enqueue in priority queue with new priority
             nodes.enqueue(nextNeighbor, candidate);
           }
         }
       }
     }
 
-    let finalPath: string[] = [];
-    if (!smallest) {
-      finalPath = path.reverse();
-    } else {
-      finalPath = path.concat(smallest).reverse();
-    }
+    return path.reverse();
+  }
 
-    if (finalPath.length <= 1) {
-      // if the final path has only 1 or fewer elements, there was no traversal that was possible.
-      return [];
-    }
-
-    return finalPath;
+   replaceGraph(newGraph: DijkstraCalculator) {
+  this.adjacencyList = newGraph.adjacencyList;
   }
 }
 
 export const graph = new DijkstraCalculator();
 
+// Build graph from graphData
 graphData.vertices.forEach((vertex) => {
   graph.addVertex(vertex.id);
 });
 
 graphData.edges.forEach((edge) => {
-  //console.log(edge.from, edge.to);
   const { from, to } = edge;
-  const fromVertex = graphData.vertices.find((vertex) => vertex.id === from);
-  const toVertex = graphData.vertices.find((vertex) => vertex.id === to);
-
+  const fromVertex = graphData.vertices.find((v) => v.id === from);
+  const toVertex = graphData.vertices.find((v) => v.id === to);
   if (fromVertex && toVertex) {
-    //add the distance between the two vertices as the weight of the edge
     const length = calculateDistance(fromVertex, toVertex);
     graph.addEdge(from, to, length);
   }
 });
 
-function calculateDistance(vertex1: VertexData, vertex2: VertexData) {
-  const dx = vertex2.cx - vertex1.cx;
-  const dy = vertex2.cy - vertex1.cy;
+function calculateDistance(v1: VertexData, v2: VertexData) {
+  const dx = v2.cx - v1.cx;
+  const dy = v2.cy - v1.cy;
   return Math.sqrt(dx * dx + dy * dy);
 }

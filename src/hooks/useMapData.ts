@@ -1,34 +1,42 @@
-// useMapData.ts
-import { useState, useEffect } from "react";
-import { getObjects, getCategories } from "../services/mapServices";
-import { Category, ObjectItem } from "@/utils/types";
+import { useState, useEffect, useCallback } from "react";
+import { ObjectItem, Category, Beacon, MapDataContextType } from "@/utils/types";
 
-function useMapData() {
+function useMapData(): MapDataContextType {
   const [objects, setObjects] = useState<ObjectItem[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
+  const [beacons, setBeacons] = useState<Beacon[]>([]);
 
-  const fetchData = async () => {
-    try {
-      const objectsData = await getObjects();
-      const categoriesData = await getCategories();
-      // Add categoryName to each object
-      objectsData.forEach((obj) => {
-        obj.categoryName = categoriesData.find(
-          (cat) => cat.id === obj.categoryId
-        )?.name;
-      });
-      setObjects(objectsData);
-      setCategories(categoriesData);
-    } catch (error) {
-      console.error("Error fetching data:", error);
-    }
-  };
+  // Fetch all map data (rooms, categories, beacons)
+  const refetchData = useCallback(() => {
+    // Fetch rooms
+    fetch("http://localhost:5000/rooms")
+      .then((res) => res.json())
+      .then((data) => setObjects(data))
+      .catch((err) => console.error("Error fetching rooms:", err));
 
-  useEffect(() => {
-    fetchData();
+    // Fetch categories (adjust endpoint if you have one)
+    fetch("http://localhost:5000/categories")
+      .then((res) => res.json())
+      .then((data) => setCategories(data))
+      .catch((err) => console.error("Error fetching categories:", err));
+
+    // Fetch beacons (optional, adjust endpoint)
+    fetch("http://localhost:5000/beacons")
+      .then((res) => res.json())
+      .then((data) => setBeacons(data))
+      .catch((err) => console.error("Error fetching beacons:", err));
   }, []);
 
-  return { objects, categories, refetchData: fetchData };
+  useEffect(() => {
+    refetchData();
+  }, [refetchData]);
+
+  return {
+    objects,
+    categories,
+    beacons,
+    refetchData,
+  };
 }
 
 export default useMapData;

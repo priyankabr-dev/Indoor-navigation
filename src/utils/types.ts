@@ -6,6 +6,9 @@ export interface ObjectItem {
   desc: string;
   categoryId: string;
   categoryName?: string;
+   // 👇 Add these for map placement
+  cx: number;
+  cy: number;
 }
 export interface Category {
   id: string;
