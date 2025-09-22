@@ -122,3 +122,56 @@ This project was inspired by my diploma work and significantly influenced by the
 ## License
 
 Pathpal is open-sourced under the MIT License. Contributions and feedback are welcome!
+
+# Indoor Wayfinder – Customized Version
+
+This is a fork of [KnotzerIO/indoor-wayfinder](https://github.com/KnotzerIO/indoor-wayfinder) customized with:
+
+- A 5-room office floor plan (SVG integrated).
+- Dijkstra algorithm pathfinding between rooms.
+- Full-stack extension with Node.js/Express backend to serve room data.
+- Add Room UI (frontend POST → backend).
+
+## Setup Instructions
+
+### Frontend
+
+1. Clone repo: `git clone https://github.com/priyankabr-dev/Pathpal`
+2. Install dependencies: `npm install`
+3. Run locally: `npm run dev`
+4. Open [http://localhost:5173]
+
+### Backend
+
+1. Navigate: `cd server`
+2. Install dependencies: `npm install`
+3. Run server: `npm start`
+4. API available at: `http://localhost:5000/rooms`
+
+### Live Demo
+
+Frontend deployed on Vercel: [https://wayfinder-project-git-main-priyanka-b-rs-projects.vercel.app]
+Backend runs locally (`http://localhost:5000`).
+
+## Floor Plan
+
+  <table style="border-radius: 10px; border: 1px solid gray;">
+  <tr>
+    <td align="center">
+      <img src="media/Room-Floor-Demo.png" width="400"/>
+    </td>
+    <td align="center">
+      <h3>My 5-Room Map Demo</h3>
+      <p>Demonstration of custom indoor navigation with 5 rooms and path finding</p>
+    </td>
+  </tr>
+</table>
+
+## Challenges & Solutions
+
+- **Problem:** Original project used static JSON.
+  - **Solution:** Added a Node.js backend with REST API for dynamic data.
+- **Problem:** Pathfinding didn’t always follow expected routes.
+  - **Solution:** Implemented pure Dijkstra with distance calculation between coordinates.
+- **Problem:** Deployment (backend not supported on Vercel).
+  - **Solution:** Deployed frontend to Vercel, documented backend local setup.
